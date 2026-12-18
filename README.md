@@ -1,5 +1,7 @@
 # Muse Development Orchestrator for Muse
 
+![Mumu coding with headphones and a laptop](assets/mumu-coding.svg)
+
 Read this in Portuguese: [README.pt-br.md](README.pt-br.md)
 
 <!-- Uncomment and add your Zenodo DOI badge after connecting this repository to Zenodo and publishing a release:
@@ -105,6 +107,8 @@ muse-development-orchestrator/
   LICENSE
   CITATION.cff
   .zenodo.json
+  assets/
+    mumu-coding.svg
   skills/
     muse-development-orchestrator/
       SKILL.md

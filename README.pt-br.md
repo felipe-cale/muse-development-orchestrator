@@ -1,5 +1,7 @@
 # Muse Development Orchestrator para Muse
 
+![Mumu codando de fone, com notebook](assets/mumu-coding.svg)
+
 Leia em inglês: [README.md](README.md)
 
 <!-- Descomente e adicione seu badge de DOI do Zenodo depois de conectar este repositório ao Zenodo e publicar uma release:
@@ -105,6 +107,8 @@ muse-development-orchestrator/
   LICENSE
   CITATION.cff
   .zenodo.json
+  assets/
+    mumu-coding.svg
   skills/
     muse-development-orchestrator/
       SKILL.md
