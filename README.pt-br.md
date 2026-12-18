@@ -1,12 +1,11 @@
 # Muse Development Orchestrator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25383187.svg)](https://doi.org/10.5281/zenodo.25383187)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 ![Mumu codando de fone, com notebook](assets/mumu-coding.webp)
 
 Leia em inglês: [README.md](README.md)
-
-<!-- Descomente e adicione seu badge de DOI do Zenodo depois de conectar este repositório ao Zenodo e publicar uma release:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
 
 Transforme o seu **Muse** em um coordenador de desenvolvimento organizado, que delega a implementação para o **Hydrogen**, confere tudo por conta própria e exige a aprovação de dois revisores **Neon** independentes antes de publicar, usando sempre as suas próprias contas e planos.
 

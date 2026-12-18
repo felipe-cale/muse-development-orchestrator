@@ -1,12 +1,11 @@
 # Muse Development Orchestrator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25383187.svg)](https://doi.org/10.5281/zenodo.25383187)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 ![Mumu coding with headphones and a laptop](assets/mumu-coding.webp)
 
 Read this in Portuguese: [README.pt-br.md](README.pt-br.md)
-
-<!-- Uncomment and add your Zenodo DOI badge after connecting this repository to Zenodo and publishing a release:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
 
 Turn your **Muse** into a disciplined software coordinator that delegates implementation to **Hydrogen**, verifies everything itself, and requires approval from two independent **Neon** reviewers before publishing, always using your own accounts and subscription plans.
 
