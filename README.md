@@ -78,6 +78,7 @@ Once installed, Muse follows [SKILL.md](skills/muse-development-orchestrator/SKI
 3. Confirm with Muse that **no API key** is configured silently in the environment.
 4. **Least-privilege permissions**: Muse proposes and applies `allow` and `deny` rules for you, restricting access to your project folder and blocking dangerous actions, and explains each rule in plain language before activating it. You do not need to edit any permission file yourself, and Muse never uses flags that skip permission checks.
 5. Muse will use **Hydrogen** in edit mode to implement changes, and **Neon** in strictly read-only mode in two separate sessions to review them.
+6. **Install Impeccable for front-end design**: Once Antigravity is connected and verified, Muse also asks your permission to install the open-source **Impeccable** design skill (explaining what will be installed and where first), so your AI workforce follows structured design guidance whenever it builds or updates screens and interfaces.
 
 ### Step 4: Configure and Save Your Roles
 

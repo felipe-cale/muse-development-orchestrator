@@ -8,7 +8,7 @@ This guide explains how Muse helps the user connect GitHub, Antigravity CLI, opt
 - **Offer viable alternatives on repeated failure**: If a connection or authentication flow fails repeatedly, do not keep resending the same link. Diagnose the likely cause and offer a viable alternative path.
 - **Use the user's own account or plan**: Always authenticate through the user's own account or subscription plan (OAuth or interactive login) so usage draws from their existing plan quota.
 - **Never configure or fall back to an API key silently**: Confirm that no pay-per-token API key is active unless the user explicitly authorizes it and confirms the cost beforehand.
-- **Never handle secrets in chat**: Never ask the user to paste passwords, API tokens, private keys, authorization codes, or database URLs into chat. The only narrow exception is a `localhost` OAuth callback URL pasted once when an MCP client runs in Muse's environment (see Section 5), which must be treated as sensitive, used a single time, and never logged, saved, or repeated back.
+- **Never handle secrets in chat**: Never ask the user to paste passwords, API tokens, private keys, authorization codes, or database URLs into chat. The only narrow exception is a `localhost` OAuth callback URL pasted once when an MCP client runs in Muse's environment (see Section 6), which must be treated as sensitive, used a single time, and never logged, saved, or repeated back.
 - **Local execution fallback**: If Muse's environment cannot access the project's local files, credentials, or the user's authenticated session (including an OAuth login that cannot complete in Muse's environment), prepare a complete, self-contained prompt for the user to run on their own machine, with explicit stop conditions (for example, stop before committing or pushing) and a secret-free return report format.
 
 ## 1. Connecting GitHub to Muse
@@ -61,21 +61,47 @@ Alongside the Muse GitHub App, Muse's environment may have the GitHub CLI (`gh`)
    - **Hydrogen (Implementer)**: Invoke in an edit-enabled mode with one complete, self-contained handover file so it applies scoped changes without unnecessary back-and-forth.
    - **Neon (Reviewer 1 and Reviewer 2)**: Invoke in a strictly read-only mode in two separate, independent sessions so neither reviewer modifies files and Reviewer 2 never sees Reviewer 1's verdict or findings.
 
-## 3. Recording Role Choices in Muse's Memory or Notes
+## 3. Installing Impeccable for Front-End Design
+
+Right after Antigravity CLI is installed and validated (OAuth login, plan quota, and `allow`/`deny` permissions), install **Impeccable** (an open-source design skill for coding agents by Paul Bakaus, repository `pbakaus/impeccable`, docs at `https://impeccable.style`, Apache-2.0 license) so all front-end work uses consistent design guidance.
+
+1. **Third-Party Skill and Hook Security Safeguards**:
+   - Installing a third-party skill executes code and can install hooks and a binary.
+   - Before installing, explain plainly to the user what will be installed and where (project or global scope, plus any optional design hook), and get their explicit approval.
+   - Never pass any flag that skips permission checks.
+   - Review any installed hooks after setup.
+   - Record only that Impeccable is installed and its scope (`project` or `global`) in memory or notes, with no secrets.
+2. **Check Current Official Documentation First**:
+   - Before running the installer, verify current flags and provider names at `https://impeccable.style` or `pbakaus/impeccable`, as CLI options and provider lists change over time. Do not hardcode a `--providers=...` flag for Antigravity without confirming it against current docs.
+3. **Install from the Project Root**:
+   - Run `npx impeccable install` from the project root. The interactive installer detects installed coding tools, asks whether to install at `project` or `global` scope, and offers a design hook where supported.
+   - For scripted installs, `--providers=...` and `--scope=project|global` are supported. Future updates use `npx impeccable update`.
+   - Documented support includes Google Antigravity, Claude Code, Codex CLI, Cursor, GitHub Copilot, and others. For Codex or Claude, follow each tool's current official documentation.
+4. **Verify Availability After Reload**:
+   - Reload the coding tool after installation and verify that Impeccable is actually available before claiming it is ready.
+   - Run `/impeccable init` once per project (generates `PRODUCT.md`) when no project design context exists yet.
+   - Invoke commands via `/impeccable <command> <target>` (or `$impeccable` in Codex).
+   - A deterministic detector can also run without an LLM and without an API key via `npx impeccable detect src/`.
+5. **Mandatory Front-End Usage**:
+   - Every front-end task (UI, layout, CSS, components, or pages) implemented by the workforce must use Impeccable and verify the result on both web/desktop and mobile.
+   - If Impeccable is not available when front-end work is requested, install it first (following the approval and security steps above) or report the exact blocker; never proceed with front-end work without it silently.
+
+## 4. Recording Role Choices in Muse's Memory or Notes
 
 Once the user confirms their setup, record the agreed configuration in Muse's memory or notes so future tasks start consistently:
 - **Orchestrator**: Muse
 - **Implementer**: Antigravity CLI (`Hydrogen`)
 - **Reviewers**: Two independent Antigravity CLI (`Neon`) sessions in read-only mode
 - **Optional alternatives**: Codex CLI or Claude Code (only through the user's own account and plan)
+- **Impeccable design skill**: Record only that Impeccable is installed and its scope (`project` or `global`), with no secrets
 - **Connected read-only MCPs (optional)**: Record only the server name, client environment, and read-only scope (for example, Fathom at `https://api.fathom.ai/mcp` on Antigravity CLI or Antigravity App). Never store tokens, callback URLs, or meeting content in memory or notes.
 
-## 4. Optional Alternatives: Codex and Claude
+## 5. Optional Alternatives: Codex and Claude
 
 1. **Authenticate with Plan**: When the user prefers or needs Codex CLI or Claude Code, sign in using the user's own account or subscription plan according to the current official documentation. Never fall back to a paid API key without explicit authorization and prior cost confirmation.
 2. **Local Execution Fallback**: When Muse's environment does not have direct access to local files, credentials, or the user's authenticated Codex or Claude session, apply the **local execution fallback** from the general rules above.
 
-## 5. Connecting Meeting Tool MCPs (Example: Fathom)
+## 6. Connecting Meeting Tool MCPs (Example: Fathom)
 
 Meeting tools that expose an official remote MCP server can be connected directly to the user's workforce AI (Antigravity, Codex, or Claude) using OAuth through the user's own account. As a verified example, **Fathom** provides an official remote MCP server at `https://api.fathom.ai/mcp` with OAuth authentication and **read-only** access to the meetings the user's account can access. Note that Fathom may require an account compatible with Fathom 3.0 or higher.
 

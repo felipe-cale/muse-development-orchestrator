@@ -23,6 +23,7 @@
 ## 5. Copy, Language, and Formatting Constraints
 - **Language**: `<e.g., English, Portuguese (pt-BR), or match existing UI copy>`
 - **Style**: `<e.g., plain language for non-technical users, no jargon, no em dashes>`
+- **Front-end Design (when applicable)**: Use the Impeccable skill (`/impeccable`, or `$impeccable` in Codex); run `/impeccable init` if `PRODUCT.md` does not exist yet, and verify the result on web/desktop and mobile.
 
 ## 6. Do Not Touch
 - `<Files, directories, or behaviors that must remain unchanged>`

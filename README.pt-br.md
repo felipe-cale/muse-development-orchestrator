@@ -78,6 +78,7 @@ Depois de instalada, o Muse passa a seguir o [SKILL.md](skills/muse-development-
 3. Confirme com o Muse que **nenhuma chave de API** está configurada em segundo plano.
 4. **Permissões mínimas**: O Muse propõe e aplica as regras de `allow` e `deny` para você, restringindo o acesso à pasta do projeto e bloqueando ações perigosas, explicando tudo em linguagem simples antes de ativar. Você não precisa editar nenhum arquivo de permissão por conta própria, e o Muse nunca usa opções que pulem a checagem de permissões.
 5. O Muse vai chamar o **Hydrogen** para implementar as mudanças e o **Neon** em modo somente leitura, em duas sessões separadas, para revisar.
+6. **Instalar o Impeccable para o visual do front-end**: Depois que o Antigravity estiver conectado e validado, o Muse também pede a sua permissão para instalar a skill aberta **Impeccable** (explicando antes o que será instalado e onde), para que a sua equipe de IA siga boas práticas de design sempre que criar ou ajustar telas e interfaces.
 
 ### Passo 4: Configurar e Registrar os Papéis
 
