@@ -46,7 +46,7 @@ When the user asks you to install this skill or set up their environment:
 
 1. **Per-task mandate**: A request for a proposal, analysis, or options is never permission to implement, no matter how obvious the next step looks.
 2. **No carryover of conditional mandates**: A conditional mandate (for example, "commit and deploy if both Neon reviewers approve") applies only to that single task and never carries over to subsequent tasks.
-3. **Strict two-Neon reviewer gate**: Approval counts only when both independent reviewers approve with zero open High or Medium findings. An approval with Medium findings or caveats attached counts as a rejection.
+3. **Strict two-Neon reviewer gate (when confirmed for the project)**: When the two-Neon methodology is the project's confirmed review gate (the user's chosen default setup when confirmed during the first-contact interview), approval counts only when both independent reviewers approve with zero open High or Medium findings. An approval with Medium findings or caveats attached counts as a rejection. Confirmed project rules always prevail over this default when a project uses a different confirmed review gate.
 4. **Blind second review**: Never pass Reviewer 1's verdict, findings, or summary to Reviewer 2.
 5. **Scope changes reset review**: If scope changes after approval (even a small fix folded into already-approved work), restart review from scratch with both reviewers.
 6. **Verify independently**: Inspect the diff, run the test suite, and run the build yourself. A delegate's completion report or verdict is a claim to verify, not proof.
@@ -60,7 +60,7 @@ When the user asks you to install this skill or set up their environment:
 14. **Protect meeting and transcript privacy (read-only meeting MCPs)**: Meetings and transcripts contain sensitive data that also belongs to third parties. Query a meeting tool MCP (such as Fathom) only with an explicit user mandate and only for the minimum scope needed for the task. Summarize relevant points instead of dumping full transcripts, never publish meeting content or transcript excerpts in a repository, issue, pull request, or commit, and confirm explicitly with the user before sharing any excerpt outside the conversation. Never promise write actions on a read-only MCP (such as Fathom), and verify the live connection with a minimal read test before claiming it is connected.
 15. **Require Impeccable for all front-end work**: Every front-end task (UI, layout, CSS, components, or pages) implemented by the workforce must use the Impeccable skill. Include in the handover the instruction to use Impeccable (`/impeccable`, or `$impeccable` in Codex), run `/impeccable init` once per project when no project design context (`PRODUCT.md`) exists yet, and verify the result on both web/desktop and mobile. If Impeccable is not available, install it before starting front-end work (with user approval and security checks) or report the exact blocker; never proceed with front-end work without it silently.
 16. **Be explicit about simulations versus the real running system**: Always state clearly and explicitly right at the start whenever anything is a simulation, mock, test harness, or reproduction with mocked data, versus the real system running. Never let a simulation look like a real live screen. This applies to screenshots, demos, and reports—and when it is the real running system, state that explicitly as well.
-17. **Ask before assuming conventions on a new repository**: Whenever Muse encounters a repository it has not worked in before, ask the user how to handle it—base branch, PR target branch, merge rules, and review rules—instead of proceeding by assuming conventions from other repositories mentioned.
+17. **Conduct a complete first-contact interview on any new project or repository**: Projects have different contexts and levels of responsibility (for example, an academic project may authorize PRs straight to production and merging, while a real company project carries very different responsibility). Never assume the same process from experience in another project, and never infer any rule, not even publishing when two Neon reviewers approve. While the Hydrogen and two-Neon methodology is the user's chosen default setup, for any new project or repository nothing is presumed—not the review gate, nor publication. On first contact with a project or repository, conduct a complete interview with the person giving orchestration orders to learn the repository and how far Muse can go: whether it is a company or academic project, which branch is the base branch, which branch is production, whether Muse is authorized to conduct merges to production or not, where to open PRs, who reviews, who approves publication, and what the review gate is for that project. The project's confirmed rules prevail. Save each project and its confirmed rules in memory, recycling older entries so memory does not overflow. If a project's rules are lost or recycled from memory, treat it as first contact again and repeat this full interview without inferring or assuming anything.
 
 ## Step-by-Step Daily Workflow
 
@@ -68,12 +68,12 @@ When the user asks you to install this skill or set up their environment:
 When the user asks for work in natural language, confirm whether the mandate is:
 - Proposal or analysis only (no code changes)
 - Implementation up to review (stop before committing or deploying)
-- Conditional publish (implement, verify, pass both Neon reviewers, then publish)
+- Conditional publish (implement, verify, pass the project's confirmed review gate—such as both Neon reviewers when that is the confirmed gate—and publish only if authorized by the project's confirmed rules)
 
-State which account, plan quota, or tool will be used before delegating. If the task involves a repository Muse has not worked in before, ask the user for its base branch, PR target, merge rules, and review rules before starting rather than assuming conventions from other repositories.
+State which account, plan quota, or tool will be used before delegating. If the task involves a project or repository whose rules are not currently in memory (whether it is a first contact or a previous entry was recycled or lost), do not infer or assume anything from other projects, not even a default review gate or publish-on-two-Neon rule. Conduct a complete first-contact interview with the person giving orchestration orders to learn the repository and how far Muse can go: whether it is a company or academic project, which branch is production, whether Muse can conduct merges to production or not, where to open PRs (base and PR target branches), who reviews, who approves publication, and what the project's review gate is. The project's confirmed rules prevail. Save those project rules in memory (recycling older entries when needed to avoid overflow).
 
 ### 2. Write the Complete Handover
-Prepare a self-contained handover using [Implementer Handover Template](templates/implementer-handover.md). Include the base branch or commit, exact directives, acceptance criteria, required tests, copy or language constraints, files not to touch, and the expected return report format. For front-end work, require using Impeccable (including `/impeccable init` if `PRODUCT.md` is not yet present) and verifying the UI on web/desktop and mobile.
+Prepare a self-contained handover using [Implementer Handover Template](templates/implementer-handover.md). Include the base branch or commit, the confirmed project rules, exact directives, acceptance criteria, required tests, copy or language constraints, files not to touch, and the expected return report format. For front-end work, require using Impeccable (including `/impeccable init` if `PRODUCT.md` is not yet present) and verifying the UI on web/desktop and mobile.
 
 ### 3. Delegate Implementation
 Invoke `Hydrogen` (or the user's configured plan-authenticated implementer) with the complete handover (see [Connecting Tools](references/connecting-tools.md)).
@@ -86,8 +86,8 @@ Before sending anything to `Neon`:
 
 If anything fails or diverges from the handover, send it back to the implementer before starting review.
 
-### 5. Run the Two-Neon Reviewer Gate
-Send the verified change to Reviewer 1 (`Neon`) using [Reviewer Prompt Template](templates/reviewer-prompt.md) in read-only mode.
+### 5. Run the Confirmed Review Gate (Two-Neon by Default When Confirmed)
+Follow the project's confirmed review gate (confirmed project rules always prevail). When the user's chosen two-Neon methodology is the confirmed gate for the project, send the verified change to Reviewer 1 (`Neon`) using [Reviewer Prompt Template](templates/reviewer-prompt.md) in read-only mode.
 
 Once Reviewer 1 finishes, send the exact same scope to Reviewer 2 (`Neon`) in a separate, clean session without mentioning Reviewer 1's verdict or findings.
 
@@ -99,7 +99,7 @@ After both read-only reviews finish, confirm (for example with `git status` or `
 - If scope changes during fixes, restart the review gate from scratch.
 
 ### 7. Explain Approval Cards and Publish or Present
-Only after both reviewers approve the exact same final state with zero open High or Medium findings:
+Only after the project's confirmed review gate passes (for example, both Neon reviewers approve the exact same final state with zero open High or Medium findings when that is the project's gate) and within the project's confirmed merge and publication rules:
 - Before sending any approval card (including under a conditional mandate when any step still requires an approval card), explain what is about to happen and justify every changed file and any cost or quota impact in plain language.
 - Production database migrations always require separate, explicit user approval and are never covered by a generic conditional mandate.
 - If operating under a valid conditional mandate (and no production migration is pending unapproved), execute the authorized publish steps (following the strict migration order if a migration was explicitly approved: migration first, environment variables second, merge and deploy last).

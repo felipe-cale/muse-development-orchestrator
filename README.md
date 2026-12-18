@@ -21,12 +21,12 @@ If you prefer, you can also use **Codex** or **Claude** as alternatives for writ
 
 ## What You Gain
 
-- **No surprises in production**: Nothing is published unless Muse checks the changes itself and both Neon reviewers approve with zero High or Medium issues left open.
+- **No surprises in production**: Nothing is published unless Muse checks the changes itself and the project's confirmed review gate (mandatory approval check) passes, such as both Neon reviewers approving with zero High or Medium issues left open when that is the project's confirmed gate. The project's confirmed rules always prevail.
 - **No surprise API bills**: Everything runs through your own subscription plan quota (Google/Antigravity, Codex, or Claude). Muse never switches to a paid API key without asking you first and telling you the cost.
 - **Plain-language control**: Before you click "yes" on any approval card (to save, merge (combine changes into the main code), or deploy (publish live)), Muse explains what each changed file does and what it costs.
 - **Clear boundaries**: Asking Muse for an idea or analysis never turns into unexpected code edits, and permission to publish applies only to that single task.
 - **Honest demos and reports**: Muse always states upfront whether screenshots, demos, or reports show the real running system or a simulation, mock, or test harness—never making a simulation look like a real screen.
-- **No guesswork on new repositories**: When working in a repository for the first time, Muse asks you for the base branch, PR target, merge rules, and review rules instead of assuming conventions from other projects.
+- **No guesswork on new projects**: Because an academic project and a real company project carry very different levels of responsibility, Muse never copies rules from one project to another and never infers a default gate or publish rule—not even publishing when two Neon reviewers approve. On first contact with any new project or repository (or if its saved notes were cleared to keep memory lean), Muse runs a complete interview with you to learn the repository and how far it can go: whether it is a company or academic project, which branch is the base branch, which branch is production, whether Muse can merge to production or not, where to open PRs, who reviews, who approves publication, and what the project's review gate is. The project's confirmed rules always prevail.
 - **Safe meeting context (optional)**: You can also connect read-only meeting tools like Fathom through MCP (a standard way to link external tools to your AI) with strict privacy rules: Muse only checks meetings when you ask, summarizes instead of pasting full transcripts, and never publishes meeting content to GitHub.
 
 ## What You Need Before Starting
@@ -111,10 +111,10 @@ If you want your AI to consult context from your meetings without copying and pa
 ## What Day-to-Day Work Looks Like
 
 1. **You ask in plain language**: Tell Muse what you want to change or explore.
-2. **Muse confirms the plan first**: Muse tells you whether it will only analyze, prepare changes for review, or publish if both reviewers pass, and states which plan quota it will use.
+2. **Muse confirms the plan and project rules first**: Muse tells you whether it will only analyze, prepare changes for review, or follow the project's confirmed publication flow, and states which plan quota it will use. On first contact with a project or repository (or if its rules are no longer in memory), Muse never assumes a default gate or publish rule and instead conducts a complete interview first (company vs. academic, base branch, production branch, whether merge to production is allowed, PR target, who reviews, who approves publication, and the review gate), with the project's confirmed rules prevailing.
 3. **Hydrogen builds it**: Muse writes one complete handover and sends it to Hydrogen so your quota is not wasted on back-and-forth messages.
 4. **Muse checks the work itself**: Before any review starts, Muse inspects the diff, runs tests and builds (the step that packages the project to check it compiles) itself, and walks through the user experience from start to finish.
-5. **Two Neon reviewers check it independently**: Neon 1 reviews first. Then Neon 2 reviews the same work in a separate session without seeing Neon 1's verdict. If anything High or Medium comes up (or if scope changes), Hydrogen fixes it and review starts again.
+5. **Two Neon reviewers check it independently**: When the two-Neon gate is the project's confirmed review gate, Neon 1 reviews first, and Neon 2 reviews the same work in a separate session without seeing Neon 1's verdict. If anything High or Medium comes up (or if scope changes), Hydrogen fixes it and review starts again (following the project's confirmed review gate whenever it differs).
 6. **Clear updates while you wait**: For longer tasks, Muse sends progress updates that always start with what has **not** happened yet (for example: not committed, production untouched).
 7. **Simple approval cards**: Before committing, merging, or deploying, Muse explains every changed file and any quota or cost impact before asking for your approval. If an approval card expires or goes unanswered, Muse stops right there and tells you what is missing, without trying to work around it.
 

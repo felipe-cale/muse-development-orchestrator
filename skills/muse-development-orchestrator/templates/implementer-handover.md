@@ -3,6 +3,7 @@
 ## 1. Context
 - **Repository / Project**: `<project-name>`
 - **Base Branch / Commit**: `<branch-name or commit-sha>`
+- **Confirmed Project Rules**: `<Project type (company/academic), base & production branch, PR target, whether merge to production is allowed, review gate, who reviews, and who approves publication — all confirmed in the first-contact interview, never inferred>`
 - **Mandate**: `<Implement scoped changes only; do not commit, push, merge, or deploy>`
 
 ## 2. Exact Directives
