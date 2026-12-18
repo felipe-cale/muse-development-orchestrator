@@ -1,0 +1,19 @@
+{
+  "title": "Delegated Development Review",
+  "upload_type": "software",
+  "description": "A Muse orchestrator skill and development methodology where Muse coordinates software changes, Hydrogen implements from a complete handover, Muse verifies diffs and tests independently, and two independent Neon reviewers approve before publishing, using the user's own account and plan quota.",
+  "creators": [
+    {
+      "name": "Calé, Felipe"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "agent-skill",
+    "delegated-development",
+    "code-review",
+    "dual-review",
+    "software-engineering-methodology",
+    "ai-orchestration"
+  ]
+}

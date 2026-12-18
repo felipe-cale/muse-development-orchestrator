@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this methodology or skill in your work, please cite it using the metadata from this file."
+title: "Delegated Development Review"
+type: software
+version: 0.1.0
+date-released: 2026-12-18
+license: MIT
+url: "https://github.com/felipe-cale/delegated-development-review"
+repository-code: "https://github.com/felipe-cale/delegated-development-review"
+abstract: "A Muse orchestrator skill and development methodology where Muse coordinates software changes, Hydrogen implements from a complete handover, Muse verifies diffs and tests independently, and two independent Neon reviewers approve before publishing, using the user's own account and plan quota."
+authors:
+  - given-names: Felipe
+    family-names: Calé
+keywords:
+  - agent-skill
+  - delegated-development
+  - code-review
+  - dual-review
+  - software-engineering-methodology
+  - ai-orchestration
