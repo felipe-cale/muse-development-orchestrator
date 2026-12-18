@@ -1,4 +1,4 @@
-# Muse Development Orchestrator for Muse
+# Muse Development Orchestrator
 
 ![Mumu coding with headphones and a laptop](assets/mumu-coding.webp)
 

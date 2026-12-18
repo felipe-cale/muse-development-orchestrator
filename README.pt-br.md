@@ -1,4 +1,4 @@
-# Muse Development Orchestrator para Muse
+# Muse Development Orchestrator
 
 ![Mumu codando de fone, com notebook](assets/mumu-coding.webp)
 
