@@ -68,6 +68,7 @@ Depois de instalada, o Muse passa a seguir o [SKILL.md](skills/muse-development-
    - **Pull requests (leitura e escrita)**: Para abrir pull requests (pedidos para incorporar alterações) e fazer merge (juntar o código aprovado ao projeto principal) depois da sua aprovação.
 3. **Conferir antes de afirmar**: Peça ao Muse para verificar se ele já enxerga o repositório antes de seguir em frente.
 4. **Se uma escrita falhar por permissão**: Confira primeiro a instalação do aplicativo do Muse no GitHub e a lista de repositórios selecionados antes de tentar reconectar. Nunca envie token, senha ou chave no chat.
+5. **Segunda conexão opcional com o GitHub (`gh` com Gemini)**: Se a ferramenta GitHub CLI (`gh`) estiver disponível no ambiente do Muse, o Gemini também pode usá-la como segunda rota, complementar ao aplicativo do Muse no GitHub. Isso amplia as ferramentas disponíveis para criar e gerenciar repositórios, abrir e avaliar pull requests com comentários, acompanhar issues, publicar releases e verificar execuções de CI. O acesso é feito pelo link oficial de dispositivo no navegador (sem enviar token no chat) e exige sua aprovação explícita antes de qualquer ação pública, comentário ou revisão no GitHub, ou operação destrutiva.
 
 ### Passo 3: Conectar o Antigravity Pela Sua Conta e Plano
 

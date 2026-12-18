@@ -68,6 +68,7 @@ Once installed, Muse follows [SKILL.md](skills/muse-development-orchestrator/SKI
    - **Pull requests (read and write)**: To open pull requests (proposals to add changes) and merge them after you approve.
 3. **Verify, do not guess**: Ask Muse to check that it can actually see the repository before moving on.
 4. **If saving or pushing fails due to permissions**: Check the Muse GitHub App installation and repository list on GitHub first before reconnecting. Never paste tokens, passwords, or keys into chat.
+5. **Optional second GitHub connection (`gh` with Gemini)**: If the GitHub CLI (`gh`) is available in Muse's environment, Gemini can also use it as a second route alongside the Muse GitHub App. This expands the available tools to creating and managing repositories, opening and reviewing pull requests with comments, tracking issues, publishing releases, and checking CI runs. Sign-in uses the official GitHub device link in your browser (never a token in chat), and Muse always asks for your explicit approval before any public action, GitHub comment or review, or destructive operation.
 
 ### Step 3: Connect Antigravity Using Your Own Account and Plan
 
