@@ -1,6 +1,6 @@
 # Muse Development Orchestrator for Muse
 
-![Mumu coding with headphones and a laptop](assets/mumu-coding.svg)
+![Mumu coding with headphones and a laptop](assets/mumu-coding.webp)
 
 Read this in Portuguese: [README.pt-br.md](README.pt-br.md)
 
@@ -109,7 +109,7 @@ muse-development-orchestrator/
   CITATION.cff
   .zenodo.json
   assets/
-    mumu-coding.svg
+    mumu-coding.webp
   skills/
     muse-development-orchestrator/
       SKILL.md

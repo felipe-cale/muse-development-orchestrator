@@ -1,6 +1,6 @@
 # Muse Development Orchestrator para Muse
 
-![Mumu codando de fone, com notebook](assets/mumu-coding.svg)
+![Mumu codando de fone, com notebook](assets/mumu-coding.webp)
 
 Leia em inglês: [README.md](README.md)
 
@@ -109,7 +109,7 @@ muse-development-orchestrator/
   CITATION.cff
   .zenodo.json
   assets/
-    mumu-coding.svg
+    mumu-coding.webp
   skills/
     muse-development-orchestrator/
       SKILL.md
