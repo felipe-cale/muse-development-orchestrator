@@ -25,6 +25,7 @@ If you prefer, you can also use **Codex** or **Claude** as alternatives for writ
 - **No surprise API bills**: Everything runs through your own subscription plan quota (Google/Antigravity, Codex, or Claude). Muse never switches to a paid API key without asking you first and telling you the cost.
 - **Plain-language control**: Before you click "yes" on any approval card (to save, merge (combine changes into the main code), or deploy (publish live)), Muse explains what each changed file does and what it costs.
 - **Clear boundaries**: Asking Muse for an idea or analysis never turns into unexpected code edits, and permission to publish applies only to that single task.
+- **Safe meeting context (optional)**: You can also connect read-only meeting tools like Fathom through MCP (a standard way to link external tools to your AI) with strict privacy rules: Muse only checks meetings when you ask, summarizes instead of pasting full transcripts, and never publishes meeting content to GitHub.
 
 ## What You Need Before Starting
 
@@ -32,6 +33,7 @@ If you prefer, you can also use **Codex** or **Claude** as alternatives for writ
 - **Your GitHub account** with the repositories you want Muse to work on
 - **Your Google / Antigravity account and plan** (for Hydrogen and Neon)
 - *(Optional)* **Your Codex or Claude account and plan**, if you want to use them as alternatives
+- *(Optional)* **Your meeting tool account (such as Fathom, version 3.0 or higher)**, if you want your AI to read meeting context through a read-only MCP connection
 
 ## Complete Guided Setup
 
@@ -87,6 +89,21 @@ Confirm your team setup with Muse and ask it to save these choices in its **memo
 | Implementer | Hydrogen (Antigravity) | Codex, Claude | Writes the scoped changes from one brief |
 | Reviewer 1 | Neon (Antigravity) | Codex, Claude | Checks code and tests in read-only mode |
 | Reviewer 2 | Neon (Antigravity, fresh session) | Codex, Claude | Independent second check, blind to Reviewer 1 |
+
+### Step 5: *(Optional)* Connect a Meeting Tool via MCP (Example: Fathom)
+
+If you want your AI to consult context from your meetings without copying and pasting transcripts by hand, you can connect a meeting tool that offers an official remote MCP (a standard way to connect external tools to an AI). As a verified example, **Fathom** provides an official read-only MCP (`https://api.fathom.ai/mcp`), which may require an account compatible with Fathom 3.0 or higher.
+
+1. **Sign in safely in your browser**: You always sign in on the service's official page (OAuth), using your own account. Never send passwords, tokens, or authorization codes in chat.
+2. **Choose the path that matches your setup**:
+   - **Antigravity CLI (in Muse's environment)**: Muse registers the official Fathom MCP with minimal permissions and starts the browser sign-in. Because the connection runs in Muse's environment instead of your own computer, your browser may show a `localhost` connection error right after you approve access; in that single case, you can copy the full page address and paste it once to Muse so it can finish signing in on its side (Muse uses that address once and never logs, saves, or repeats it).
+   - **Antigravity App (on your computer)**: Open **Plugins**, go to the **Installed** tab, find **MCP Servers**, click **Authenticate** next to Fathom, and sign in in your browser. If a newly added server does not show up right away, refresh the list or reopen the app.
+   - **Codex or Claude**: Connect the same official remote Fathom MCP (`https://api.fathom.ai/mcp`) following that tool's official documentation, always through your own account and plan.
+3. **Verify before trusting**: Ask Muse to run a quick read-only check (such as listing your recent meetings) before considering the connection ready.
+4. **Built-in privacy and read-only safeguards**:
+   - Access to Fathom is **read-only** (your AI never edits or deletes anything there).
+   - Because meetings involve other people too, Muse only checks meetings when you ask and only looks at what is needed for your task.
+   - Muse summarizes the relevant points instead of dumping full transcripts, never publishes meeting content in repositories, issues, pull requests, or commits, and always asks for your confirmation before sharing any excerpt outside your conversation.
 
 ## What Day-to-Day Work Looks Like
 

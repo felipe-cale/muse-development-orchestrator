@@ -1,6 +1,6 @@
-# Connecting Muse, GitHub, and Antigravity via the User's Plan
+# Connecting Muse, GitHub, Antigravity, and MCP Tools via the User's Plan
 
-This guide explains how Muse helps the user connect GitHub, Antigravity CLI, and optional alternative tools using the user's own account and subscription plan. Always verify exact flags and installation steps against each tool's current official documentation, as CLI options change over time.
+This guide explains how Muse helps the user connect GitHub, Antigravity CLI, optional alternative tools, and read-only meeting tool MCPs (such as Fathom) using the user's own account and subscription plan. Always verify exact flags and installation steps against each tool's current official documentation, as CLI options and MCP settings change over time.
 
 ## General Verification and Safety Rules
 
@@ -8,7 +8,7 @@ This guide explains how Muse helps the user connect GitHub, Antigravity CLI, and
 - **Offer viable alternatives on repeated failure**: If a connection or authentication flow fails repeatedly, do not keep resending the same link. Diagnose the likely cause and offer a viable alternative path.
 - **Use the user's own account or plan**: Always authenticate through the user's own account or subscription plan (OAuth or interactive login) so usage draws from their existing plan quota.
 - **Never configure or fall back to an API key silently**: Confirm that no pay-per-token API key is active unless the user explicitly authorizes it and confirms the cost beforehand.
-- **Never handle secrets in chat**: Never ask the user to paste tokens, passwords, private keys, or database URLs into chat.
+- **Never handle secrets in chat**: Never ask the user to paste passwords, API tokens, private keys, authorization codes, or database URLs into chat. The only narrow exception is a `localhost` OAuth callback URL pasted once when an MCP client runs in Muse's environment (see Section 5), which must be treated as sensitive, used a single time, and never logged, saved, or repeated back.
 - **Local execution fallback**: If Muse's environment cannot access the project's local files, credentials, or the user's authenticated session (including an OAuth login that cannot complete in Muse's environment), prepare a complete, self-contained prompt for the user to run on their own machine, with explicit stop conditions (for example, stop before committing or pushing) and a secret-free return report format.
 
 ## 1. Connecting GitHub to Muse
@@ -68,8 +68,52 @@ Once the user confirms their setup, record the agreed configuration in Muse's me
 - **Implementer**: Antigravity CLI (`Hydrogen`)
 - **Reviewers**: Two independent Antigravity CLI (`Neon`) sessions in read-only mode
 - **Optional alternatives**: Codex CLI or Claude Code (only through the user's own account and plan)
+- **Connected read-only MCPs (optional)**: Record only the server name, client environment, and read-only scope (for example, Fathom at `https://api.fathom.ai/mcp` on Antigravity CLI or Antigravity App). Never store tokens, callback URLs, or meeting content in memory or notes.
 
 ## 4. Optional Alternatives: Codex and Claude
 
 1. **Authenticate with Plan**: When the user prefers or needs Codex CLI or Claude Code, sign in using the user's own account or subscription plan according to the current official documentation. Never fall back to a paid API key without explicit authorization and prior cost confirmation.
 2. **Local Execution Fallback**: When Muse's environment does not have direct access to local files, credentials, or the user's authenticated Codex or Claude session, apply the **local execution fallback** from the general rules above.
+
+## 5. Connecting Meeting Tool MCPs (Example: Fathom)
+
+Meeting tools that expose an official remote MCP server can be connected directly to the user's workforce AI (Antigravity, Codex, or Claude) using OAuth through the user's own account. As a verified example, **Fathom** provides an official remote MCP server at `https://api.fathom.ai/mcp` with OAuth authentication and **read-only** access to the meetings the user's account can access. Note that Fathom may require an account compatible with Fathom 3.0 or higher.
+
+Always verify the live state with a real minimal read test (for example, listing recent meetings) before claiming the MCP is connected, and never promise write actions on a read-only server.
+
+### 1. Antigravity CLI (`agy`) in Muse's Environment (Verified Path)
+
+1. **Register the Remote MCP via `mcp-remote` Bridge**: Register Fathom as a stdio server backed by `mcp-remote` via `npx`:
+   ```bash
+   agy mcp add fathom npx -y mcp-remote@latest https://api.fathom.ai/mcp
+   ```
+2. **Grant Minimal `mcp` Permission for Headless Use**: Enable the `mcp` permission in Antigravity settings with a minimal rule scoped to this server so headless runs can call it without using any flag that skips permission checks.
+3. **Complete Browser OAuth (and `localhost` Callback Handoff if Needed)**:
+   - OAuth opens in the user's browser on Fathom's official login page so the user authorizes access on their own account.
+   - The OAuth redirect points to `localhost` on the machine where the MCP client runs. When that machine is Muse's environment instead of the user's own computer, the user's browser will show a `localhost` connection error after they approve access.
+   - In that specific case, the user can copy and paste the full `localhost` callback URL back to Muse so Muse can finish the OAuth handshake on its side.
+   - **Sensitive handling rule**: Treat that callback URL as sensitive. Use it a single time to complete authentication, never write it to logs, files, or notes, and never repeat the URL or its authorization code or query parameters in chat or reports. The resulting token is saved locally by the MCP client, never in chat.
+4. **Verify with a Real Minimal Read Test**: Run a minimal read-only query (such as listing recent meetings) and confirm real output before stating Fathom is connected.
+
+### 2. Antigravity App on the User's Computer (Verified Native Path)
+
+1. Open **Plugins**, switch to the **Installed** tab, locate the **MCP Servers** section, click **Authenticate** next to the server, and complete login in the browser.
+2. If a newly added server does not appear right away, refresh the list or reopen the Antigravity App.
+3. Global configuration in `mcp_config.json` with `url` set to `https://api.fathom.ai/mcp` is also supported as a verified path.
+4. Confirm the connection with a minimal read-only query (such as listing recent meetings) before relying on it.
+
+### 3. Other Workforce AIs (Codex and Claude)
+
+1. Codex and Claude can connect to the same official remote MCP endpoint (`https://api.fathom.ai/mcp`) or another meeting tool's official remote MCP by following each tool's current official MCP documentation.
+2. Always authenticate through the user's own account and subscription plan via official browser OAuth, never by pasting tokens in chat or falling back to a paid API key without prior authorization.
+3. If Muse's environment cannot access the user's authenticated session, use the **local execution fallback** from the general rules above.
+
+### 4. Mandatory Privacy and Read-Only Safeguards
+
+- **Third-party data sensitivity**: Meetings, notes, and transcripts contain sensitive information that also involves other participants.
+- **Explicit mandate and minimum scope**: Query a meeting MCP only when the user explicitly asks for it, and retrieve only the minimum data needed for the task.
+- **Summarize instead of dumping transcripts**: Present concise summaries of the relevant points instead of pasting full transcripts into chat.
+- **Never publish meeting content**: Never include meeting summaries, quotes, or transcript excerpts in a repository, commit, issue, pull request, or public artifact.
+- **Confirm before external sharing**: Ask for explicit user confirmation before sharing any excerpt outside the current conversation.
+- **Read-only boundary**: Do not promise or attempt write actions (creating, editing, or deleting records) in Fathom.
+- **No secrets in chat**: Never ask for passwords, tokens, or manual authorization codes in chat; only the single-use `localhost` callback URL handoff described in subsection 1 is permitted when the MCP client runs in Muse's environment.

@@ -25,6 +25,7 @@ Se você preferir, também pode usar **Codex** ou **Claude** como alternativas e
 - **Sem susto na fatura**: Tudo roda pela quota da sua própria assinatura (Google/Antigravity, Codex ou Claude). O Muse nunca usa chave de API paga sem pedir sua autorização e confirmar o custo antes.
 - **Controle em linguagem simples**: Antes de você clicar em "sim" em qualquer cartão de aprovação (para salvar, juntar código ou publicar), o Muse explica o motivo de cada arquivo alterado e qualquer impacto de quota ou custo.
 - **Limites claros**: Pedir uma ideia ou análise nunca vira alteração de código sem autorização, e uma permissão para publicar vale apenas para aquela tarefa específica.
+- **Contexto de reuniões com privacidade (opcional)**: Você também pode conectar ferramentas de reunião em modo somente leitura, como o Fathom, via MCP (um padrão para ligar ferramentas externas à sua IA) com regras rígidas de privacidade: o Muse só consulta reuniões quando você pede, resume em vez de despejar transcrições inteiras e nunca publica conteúdo de reunião no GitHub.
 
 ## O Que Você Precisa Ter
 
@@ -32,6 +33,7 @@ Se você preferir, também pode usar **Codex** ou **Claude** como alternativas e
 - **A sua conta no GitHub** com os repositórios em que você quer trabalhar
 - **A sua conta Google e plano do Antigravity** (para rodar Hydrogen e Neon)
 - *(Opcional)* **A sua conta e plano do Codex ou Claude**, caso queira usá-los como alternativa
+- *(Opcional)* **A sua conta em uma ferramenta de reuniões (como o Fathom, compatível com a versão 3.0 ou superior)**, caso queira que sua IA consulte reuniões em modo somente leitura via MCP
 
 ## Instalação Completa Guiada
 
@@ -87,6 +89,21 @@ Confirme os papéis com o Muse e peça para ele guardar essas escolhas na **mem�
 | Implementador | Hydrogen (Antigravity) | Codex, Claude | Faz as alterações no escopo combinado |
 | Revisor 1 | Neon (Antigravity) | Codex, Claude | Confere código e testes em modo somente leitura |
 | Revisor 2 | Neon (Antigravity, sessão separada) | Codex, Claude | Segunda revisão independente, sem ver o parecer do Revisor 1 |
+
+### Passo 5: *(Opcional)* Conectar uma Ferramenta de Reuniões via MCP (Exemplo: Fathom)
+
+Se você quiser que a sua IA consulte o contexto das suas reuniões sem precisar copiar e colar transcrições manualmente, você pode conectar uma ferramenta de reuniões que ofereça um MCP remoto oficial (um padrão para ligar ferramentas externas a uma IA). Como exemplo verificado, o **Fathom** oferece um MCP oficial somente leitura (`https://api.fathom.ai/mcp`), que pode exigir uma conta compatível com o Fathom 3.0 ou superior.
+
+1. **Login seguro no seu navegador**: Você sempre faz login na página oficial do serviço (OAuth), usando a sua própria conta. Nunca envie senhas, tokens ou códigos de autorização no chat.
+2. **Escolha o caminho que combina com o seu uso**:
+   - **Antigravity CLI (no ambiente do Muse)**: O Muse registra o MCP oficial do Fathom com permissão mínima e inicia o login no navegador. Como a conexão roda no ambiente do Muse e não no seu computador, o seu navegador pode mostrar um erro de conexão em `localhost` logo depois que você autoriza o acesso; nesse único caso, você pode copiar o endereço completo dessa página e colar uma vez para o Muse concluir a autenticação do lado dele (o Muse usa esse endereço uma única vez e nunca registra, salva ou repete esse conteúdo).
+   - **Antigravity App (no seu computador)**: Abra **Plugins**, vá na aba **Installed**, encontre **MCP Servers**, clique em **Authenticate** ao lado do Fathom e faça login no navegador. Se um servidor recém-adicionado não aparecer na hora, atualize a lista ou reabra o aplicativo.
+   - **Codex ou Claude**: Conecte o mesmo MCP remoto oficial do Fathom (`https://api.fathom.ai/mcp`) seguindo a documentação oficial de cada ferramenta, sempre pela sua própria conta e plano.
+3. **Conferir antes de confiar**: Peça ao Muse para fazer um teste real de leitura mínima (como listar suas reuniões recentes) antes de considerar a conexão pronta.
+4. **Regras de privacidade e somente leitura**:
+   - O acesso ao Fathom é **somente leitura** (sua IA nunca altera nem apaga nada lá).
+   - Como reuniões também envolvem outras pessoas, o Muse só consulta reuniões quando você pede e apenas o necessário para a tarefa.
+   - O Muse resume os pontos relevantes em vez de despejar transcrições inteiras, nunca publica conteúdo de reunião em repositórios, issues, pull requests ou commits, e sempre pede sua confirmação antes de compartilhar qualquer trecho fora da conversa.
 
 ## Como É o Dia a Dia Trabalhando Assim
 
