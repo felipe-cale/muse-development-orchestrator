@@ -1,4 +1,4 @@
-# Delegated Development Review para Muse
+# Muse Development Orchestrator para Muse
 
 Leia em inglês: [README.md](README.md)
 
@@ -44,18 +44,18 @@ Você pode instalar de duas formas:
 
 Copie e cole esta mensagem para o seu Muse:
 
-> Instale a skill `delegated-development-review` do repositório `https://github.com/felipe-cale/delegated-development-review` na minha pasta de skills personalizadas e me guie passo a passo para conectar meu GitHub, conectar o Antigravity pela minha conta e plano Google (sem chave de API), configurar o Hydrogen como implementador e dois revisores Neon independentes, e registrar essas escolhas na sua memória ou notas.
+> Instale a skill `muse-development-orchestrator` do repositório `https://github.com/felipe-cale/muse-development-orchestrator` na minha pasta de skills personalizadas e me guie passo a passo para conectar meu GitHub, conectar o Antigravity pela minha conta e plano Google (sem chave de API), configurar o Hydrogen como implementador e dois revisores Neon independentes, e registrar essas escolhas na sua memória ou notas.
 
 **Opção B: Copiar a pasta manualmente**
 
 Baixe ou clone este repositório primeiro e depois copie a pasta da skill para o diretório de skills personalizadas do seu Muse:
 
 ```bash
-git clone https://github.com/felipe-cale/delegated-development-review.git
-cp -r delegated-development-review/skills/delegated-development-review /caminho/para/seu-muse/skills/delegated-development-review
+git clone https://github.com/felipe-cale/muse-development-orchestrator.git
+cp -r muse-development-orchestrator/skills/muse-development-orchestrator /caminho/para/seu-muse/skills/muse-development-orchestrator
 ```
 
-Depois de instalada, o Muse passa a seguir o [SKILL.md](skills/delegated-development-review/SKILL.md), o guia [Connecting Tools](skills/delegated-development-review/references/connecting-tools.md) e os modelos em [templates/](skills/delegated-development-review/templates/).
+Depois de instalada, o Muse passa a seguir o [SKILL.md](skills/muse-development-orchestrator/SKILL.md), o guia [Connecting Tools](skills/muse-development-orchestrator/references/connecting-tools.md) e os modelos em [templates/](skills/muse-development-orchestrator/templates/).
 
 ### Passo 2: Conectar Seu GitHub ao Muse
 
@@ -99,14 +99,14 @@ Confirme os papéis com o Muse e peça para ele guardar essas escolhas na **mem�
 ## Estrutura do Repositório
 
 ```text
-delegated-development-review/
+muse-development-orchestrator/
   README.md
   README.pt-br.md
   LICENSE
   CITATION.cff
   .zenodo.json
   skills/
-    delegated-development-review/
+    muse-development-orchestrator/
       SKILL.md
       references/
         connecting-tools.md
