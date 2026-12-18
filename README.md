@@ -25,6 +25,8 @@ If you prefer, you can also use **Codex** or **Claude** as alternatives for writ
 - **No surprise API bills**: Everything runs through your own subscription plan quota (Google/Antigravity, Codex, or Claude). Muse never switches to a paid API key without asking you first and telling you the cost.
 - **Plain-language control**: Before you click "yes" on any approval card (to save, merge (combine changes into the main code), or deploy (publish live)), Muse explains what each changed file does and what it costs.
 - **Clear boundaries**: Asking Muse for an idea or analysis never turns into unexpected code edits, and permission to publish applies only to that single task.
+- **Honest demos and reports**: Muse always states upfront whether screenshots, demos, or reports show the real running system or a simulation, mock, or test harness—never making a simulation look like a real screen.
+- **No guesswork on new repositories**: When working in a repository for the first time, Muse asks you for the base branch, PR target, merge rules, and review rules instead of assuming conventions from other projects.
 - **Safe meeting context (optional)**: You can also connect read-only meeting tools like Fathom through MCP (a standard way to link external tools to your AI) with strict privacy rules: Muse only checks meetings when you ask, summarizes instead of pasting full transcripts, and never publishes meeting content to GitHub.
 
 ## What You Need Before Starting

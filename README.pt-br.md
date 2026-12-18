@@ -25,6 +25,8 @@ Se você preferir, também pode usar **Codex** ou **Claude** como alternativas e
 - **Sem susto na fatura**: Tudo roda pela quota da sua própria assinatura (Google/Antigravity, Codex ou Claude). O Muse nunca usa chave de API paga sem pedir sua autorização e confirmar o custo antes.
 - **Controle em linguagem simples**: Antes de você clicar em "sim" em qualquer cartão de aprovação (para salvar, juntar código ou publicar), o Muse explica o motivo de cada arquivo alterado e qualquer impacto de quota ou custo.
 - **Limites claros**: Pedir uma ideia ou análise nunca vira alteração de código sem autorização, e uma permissão para publicar vale apenas para aquela tarefa específica.
+- **Sinceridade sobre simulações e sistema real**: O Muse sempre deixa explícito logo no começo se prints, demos ou relatórios mostram o sistema real rodando ou uma simulação, mock ou harness com dados mocados—nunca deixando uma simulação parecer tela real.
+- **Sem suposições em repositório novo**: Quando entra em um repositório em que ainda não trabalhou, o Muse pergunta antes qual é a branch base, o destino do PR e as regras de merge e revisão, em vez de supor o comportamento de outros repositórios.
 - **Contexto de reuniões com privacidade (opcional)**: Você também pode conectar ferramentas de reunião em modo somente leitura, como o Fathom, via MCP (um padrão para ligar ferramentas externas à sua IA) com regras rígidas de privacidade: o Muse só consulta reuniões quando você pede, resume em vez de despejar transcrições inteiras e nunca publica conteúdo de reunião no GitHub.
 
 ## O Que Você Precisa Ter

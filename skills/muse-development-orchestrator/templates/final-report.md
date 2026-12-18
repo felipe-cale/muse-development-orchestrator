@@ -1,5 +1,7 @@
 # Final Report
 
+> **Reality check (real system vs. simulation)**: `<State explicitly right at the start whether any screenshots, demos, or checks reported here come from the real running system or from a simulation, mock, test harness, or mocked data. Never present a simulation as a real live screen.>`
+
 ## 1. What Changed
 - `<Concise summary of the problem or request and how the change resolves it>`
 - **Files modified**:
