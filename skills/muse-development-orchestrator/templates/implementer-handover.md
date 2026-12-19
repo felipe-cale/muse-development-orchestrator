@@ -4,6 +4,7 @@
 - **Repository / Project**: `<project-name>`
 - **Base Branch / Commit**: `<branch-name or commit-sha>`
 - **Confirmed Project Rules**: `<Project type (company/academic), base & production branch, PR target, whether merge to production is allowed, review gate, who reviews, and who approves publication — all confirmed in the first-contact interview, never inferred>`
+- **Repository Skills**: `<Detected skills, user decision (approved with scope or declined), and content/hook verification status, or "None">`. Do not use any repository skill that was not explicitly approved, even if the tool discovers it automatically in the workspace.
 - **Mandate**: `<Implement scoped changes only; do not commit, push, merge, or deploy>`
 
 ## 2. Exact Directives
