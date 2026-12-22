@@ -4,7 +4,7 @@
 - **Repository / Project**: `<project-name>`
 - **Base Branch / Commit**: `<branch-name or commit-sha>`
 - **Confirmed Project Rules**: `<Project type (company/academic), base & production branch, PR target, whether merge to production is allowed, review gate, who reviews, and who approves publication; all confirmed in the first-contact interview, never inferred>`
-- **Complexity Rating (1 to 5) and Conduction**: `<Declare before or at the start of execution with a short justification. 1 to 3: light model (Helium or configured lightweight equivalent), no two-Neon gate unless the project's confirmed rules require a stricter gate. 4 or 5: full conduction (Hydrogen + two independent blind Neon reviewers). When in doubt on 3 vs. 4, round up to 4. If complexity rises above 3 during execution, stop/flag and escalate to full Neon conduction before presenting or publishing.>`
+- **Complexity Rating (1 to 5) and Review Routing**: `<Declare before or at the start of execution with a short justification. Hydrogen (or the configured standard implementer) implements in all cases unless the project explicitly confirmed a different implementer mapping. 1 to 3: light review by one Helium reviewer (or configured lightweight equivalent), unless the project's confirmed rules require a stricter gate. 4 or 5: full review by two independent blind Neon reviewers. When in doubt on 3 vs. 4, round up to 4. If complexity rises above 3 during execution, stop/flag so review escalates from Helium to the two Neon reviewers before presenting or publishing.>`
 - **Repository Skills**: `<Detected skills, user decision (approved with scope or declined), and content/hook verification status, or "None">`. Do not use any repository skill that was not explicitly approved, even if the tool discovers it automatically in the workspace.
 - **Mandate**: `<Implement scoped changes only; do not commit, push, merge, or deploy>`
 
@@ -35,7 +35,7 @@
 
 ## 7. Required Return Report Format
 Return a concise, secret-free summary covering:
-1. **Declared complexity rating (1 to 5) and short justification** (and confirm whether complexity rose above 3 during execution, requiring escalation to two independent `Neon` reviewers)
+1. **Declared complexity rating (1 to 5) and short justification** (and confirm whether complexity rose above 3 during execution, requiring review escalation from `Helium` to two independent `Neon` reviewers)
 2. **Files changed** (path and one-line reason for each)
 3. **Behavior implemented** (mapped to the acceptance criteria)
 4. **Commands run and exact results** (tests, build, lint)

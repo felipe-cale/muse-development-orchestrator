@@ -2,10 +2,10 @@
 
 > **Reality check (real system vs. simulation)**: `<State explicitly right at the start whether any screenshots, demos, or checks reported here come from the real running system or from a simulation, mock, test harness, or mocked data. Never present a simulation as a real live screen.>`
 
-## 1. Complexity Rating and Conduction Path
+## 1. Complexity Rating and Review Path
 - **Complexity Rating (1 to 5)**: `<e.g., 2 / 5>`
 - **Short Justification**: `<One or two sentences explaining why this rating applies>`
-- **Conduction Used**: `<Light (Helium or configured lightweight equivalent, without the two Neon reviewers) / Full (Hydrogen and two independent blind Neon reviewers) / Escalated from light to full because complexity crossed above 3 during execution>`
+- **Review Path Used**: `<Light review (one Helium reviewer or configured lightweight equivalent, plus Muse verification) / Full review (two independent blind Neon reviewers, plus Muse verification) / Escalated from Helium to two independent Neon reviewers because complexity crossed above 3 during execution>`
 - **Project Gate Override (if any)**: `<e.g., None, or "Two-Neon gate applied because the project's confirmed rules require it even at complexity 1 to 3">`
 
 ## 2. What Changed
@@ -19,13 +19,13 @@
 - **End-to-end journey check**: `<What was tested from a non-technical user's perspective>`
 
 ## 4. Review Rounds
-- **Status**: `<Required for complexity 4 or 5, escalated above 3, or stricter confirmed project gate / Skipped: complexity 1 to 3, verified independently by Muse>`
-- **Round 1** *(if required)*:
-  - Reviewer 1 (`<model>`): `<Verdict and summary of findings>`
-  - Reviewer 2 (`<model>`): `<Verdict and summary of findings>`
+- **Status**: `<Passed Helium review (complexity 1 to 3, verified independently by Muse) / Passed two-Neon review (complexity 4 or 5, escalated above 3, or stricter confirmed project gate) / Blocked or not approved (state open findings or blockers)>`
+- **Round 1** *(light review: 1 Helium reviewer; full review: 2 independent Neon reviewers)*:
+  - Reviewer 1 (`<Helium or Neon>`): `<Verdict and summary of findings>`
+  - Reviewer 2 (`<Neon, if full review>`): `<Verdict and summary of findings>`
 - **Round 2** *(if applicable)*:
-  - Reviewer 1 (`<model>`): `<Verdict>`
-  - Reviewer 2 (`<model>`): `<Verdict>`
+  - Reviewer 1 (`<Helium or Neon>`): `<Verdict>`
+  - Reviewer 2 (`<Neon, if full review>`): `<Verdict>`
 
 ## 5. Account, Plan, and Quota Used
 - **Account and Plan Used**: `<e.g., User's Google / Antigravity plan (or Codex / Claude plan)>`

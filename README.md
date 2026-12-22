@@ -7,23 +7,23 @@
 
 Read this in Portuguese: [README.pt-br.md](README.pt-br.md)
 
-Turn your **Muse** into a disciplined software coordinator that routes tasks by a 1 to 5 complexity rating (using **Helium** for simpler tasks up to 3, and **Hydrogen** plus two independent **Neon** reviewers for complexity 4 or 5), verifies everything itself, and keeps safeguards intact before publishing, always using your own accounts and subscription plans.
+Turn your **Muse** into a disciplined software coordinator that uses **Hydrogen** to write code and routes review by a 1 to 5 complexity rating (one **Helium** reviewer for simpler tasks up to 3, and two independent **Neon** reviewers for complexity 4 or 5), verifies everything itself, and keeps safeguards intact before publishing, always using your own accounts and subscription plans.
 
 ## What This Is
 
 This skill teaches your Muse how to run software tasks the same way a careful engineering lead does:
 
 - **Muse** coordinates the work, checks everything itself, and keeps you informed in plain language.
-- **Helium** (via Antigravity, or a lightweight equivalent) handles simpler tasks rated 1 to 3 in complexity, without calling the two Neon reviewers, so your quota is spent proportionally.
-- **Hydrogen** (via Antigravity) writes the code for more complex tasks rated 4 or 5 (or whenever a project's confirmed rules require it) from one complete, clear brief.
-- **Two independent Neon reviewers** (via Antigravity) inspect complexity 4 or 5 changes (and any change where a project confirmed a stricter gate) in read-only mode, without seeing each other's notes, before anything is published or sent to you for final approval.
+- **Hydrogen** (via Antigravity) writes the code for all tasks (complexity 1 to 5) from one complete, clear brief (unless a project explicitly confirmed a different implementer mapping).
+- **Helium** (via Antigravity, or a lightweight equivalent) reviews simpler tasks rated 1 to 3 in complexity in read-only mode, instead of calling the two Neon reviewers, so your quota is spent proportionally.
+- **Two independent Neon reviewers** (via Antigravity) inspect complexity 4 or 5 changes (and any task that rises above 3 or where a project confirmed a stricter gate) in read-only mode, without seeing each other's notes, before anything is published or sent to you for final approval.
 
 If you prefer, you can also use **Codex** or **Claude** as alternatives for writing or reviewing code, always through your own account and plan.
 
 ## What You Gain
 
 - **No surprises in production**: Nothing is published unless Muse checks the changes itself and the task passes the review required for its complexity and the project's confirmed review gate (mandatory approval check), such as both Neon reviewers approving with zero High or Medium issues left open for complexity 4 or 5 or when that is the project's confirmed gate. The project's confirmed rules always prevail.
-- **Quota spent proportionally (1 to 5 complexity rating)**: Before or at the start of execution, the coding model declares a complexity rating from 1 to 5 with a short justification. Tasks rated 1 to 3 run on a light model (such as Helium in Antigravity, or a lightweight equivalent) without the two Neon reviewers, while Muse still checks the diff and tests itself. Tasks rated 4 or 5 run the full flow with Hydrogen and two independent Neon reviewers. When in doubt between 3 and 4, Muse rounds up to full conduction. If a task grows past 3 during execution, it escalates to the two Neon reviewers before anything is presented or published. Publishing, merges, deploys, migrations, the new-project interview, and stricter confirmed project rules all stay intact, and a low rating never lowers a stricter gate that the project confirmed. The final report always shows the rating, justification, and conduction path used.
+- **Quota spent proportionally (1 to 5 complexity rating)**: Hydrogen writes the code by default, and before or at the start of execution, it declares a complexity rating from 1 to 5 with a short justification. Tasks rated 1 to 3 get a light read-only review from one Helium reviewer (or a lightweight equivalent) without calling the two Neon reviewers, while Muse still checks the diff and tests itself. Tasks rated 4 or 5 get the full review with two independent Neon reviewers. When in doubt between 3 and 4, Muse rounds up to 4 (full two-Neon review). If a task grows past 3 during execution, review escalates from Helium to the two Neon reviewers before anything is presented or published. Publishing, merges, deploys, migrations, the new-project interview, and stricter confirmed project rules all stay intact, and a low rating never lowers a stricter gate that the project confirmed. The final report always shows the rating, justification, and review path used (including any escalation).
 - **No surprise API bills**: Everything runs through your own subscription plan quota (Google/Antigravity, Codex, or Claude). Muse never switches to a paid API key without asking you first and telling you the cost.
 - **Plain-language control**: Before you click "yes" on any approval card (to save, merge (combine changes into the main code), or deploy (publish live)), Muse explains what each changed file does and what it costs.
 - **Clear boundaries**: Asking Muse for an idea or analysis never turns into unexpected code edits, and permission to publish applies only to that single task.
@@ -36,7 +36,7 @@ If you prefer, you can also use **Codex** or **Claude** as alternatives for writ
 
 - **Your Muse** (with custom skills support)
 - **Your GitHub account** with the repositories you want Muse to work on
-- **Your Google / Antigravity account and plan** (for Hydrogen and Neon)
+- **Your Google / Antigravity account and plan** (for Hydrogen, Helium, and Neon)
 - *(Optional)* **Your Codex or Claude account and plan**, if you want to use them as alternatives
 - *(Optional)* **Your meeting tool account (such as Fathom, version 3.0 or higher)**, if you want your AI to read meeting context through a read-only MCP connection
 
@@ -52,7 +52,7 @@ You can install the skill in two ways:
 
 Copy and paste this message to your Muse:
 
-> Install the `muse-development-orchestrator` skill from `https://github.com/felipe-cale/muse-development-orchestrator` into my custom skills folder, and guide me step by step to connect my GitHub, connect Antigravity using my Google plan (no API key), configure Hydrogen as implementer and two independent Neon reviewers, and save these role choices in your memory or notes.
+> Install the `muse-development-orchestrator` skill from `https://github.com/felipe-cale/muse-development-orchestrator` into my custom skills folder, and guide me step by step to connect my GitHub, connect Antigravity using my Google plan (no API key), configure Hydrogen as implementer, Helium as light reviewer for simple tasks, and two independent Neon reviewers, and save these role choices in your memory or notes.
 
 **Option B: Copy the folder manually**
 
@@ -79,10 +79,10 @@ Once installed, Muse follows [SKILL.md](skills/muse-development-orchestrator/SKI
 ### Step 3: Connect Antigravity Using Your Own Account and Plan
 
 1. Have Muse install the **Antigravity CLI** (command-line tool) in its environment (or follow the official Antigravity setup instructions).
-2. Sign in with **Google OAuth** (standard sign-in with your Google account, without sharing your password or API key) so Hydrogen and Neon use your existing plan quota rather than a pay-per-token API.
+2. Sign in with **Google OAuth** (standard sign-in with your Google account, without sharing your password or API key) so Hydrogen, Helium, and Neon use your existing plan quota rather than a pay-per-token API.
 3. Confirm with Muse that **no API key** is configured silently in the environment.
 4. **Least-privilege permissions**: Muse proposes and applies `allow` and `deny` rules for you, restricting access to your project folder and blocking dangerous actions, and explains each rule in plain language before activating it. You do not need to edit any permission file yourself, and Muse never uses flags that skip permission checks.
-5. Muse will use **Hydrogen** in edit mode to implement changes, and **Neon** in strictly read-only mode in two separate sessions to review them.
+5. Muse will use **Hydrogen** in edit mode to implement changes, **Helium** in strictly read-only mode to review simpler tasks (complexity 1 to 3), and **Neon** in strictly read-only mode in two separate sessions to review complex tasks (complexity 4 or 5, or stricter confirmed project gates).
 6. **Install Impeccable for front-end design**: Once Antigravity is connected and verified, Muse also asks your permission to install the open-source **Impeccable** design skill (explaining what will be installed and where first), so your AI workforce follows structured design guidance whenever it builds or updates screens and interfaces.
 
 ### Step 4: Configure and Save Your Roles
@@ -92,10 +92,10 @@ Confirm your team setup with Muse and ask it to save these choices in its **memo
 | Role | Default Choice | Optional Alternatives | What It Does |
 | --- | --- | --- | --- |
 | Coordinator | Muse | None | Clarifies your request, checks work, manages reviews |
-| Light Implementer (complexity 1 to 3) | Helium (Antigravity) | Lightweight Codex or Claude model | Writes simpler scoped changes without the two Neon reviewers (unless project rules require a stricter gate) |
-| Standard Implementer (complexity 4 or 5) | Hydrogen (Antigravity) | Codex, Claude | Writes more complex scoped changes from one brief |
-| Reviewer 1 (complexity 4 or 5, or stricter project gate) | Neon (Antigravity) | Codex, Claude | Checks code and tests in read-only mode |
-| Reviewer 2 (complexity 4 or 5, or stricter project gate) | Neon (Antigravity, fresh session) | Codex, Claude | Independent second check, blind to Reviewer 1 |
+| Implementer (complexity 1 to 5) | Hydrogen (Antigravity) | Codex, Claude (standard implementer) | Writes scoped changes from one brief |
+| Light Reviewer (complexity 1 to 3) | Helium (Antigravity) | Lightweight Codex or Claude model | Checks simpler changes in read-only mode (unless project rules require a stricter gate) |
+| Reviewer 1 (complexity 4 or 5, or stricter project gate) | Neon (Antigravity) | Codex, Claude (stronger reviewer) | Checks code and tests in read-only mode |
+| Reviewer 2 (complexity 4 or 5, or stricter project gate) | Neon (Antigravity, fresh session) | Codex, Claude (stronger reviewer) | Independent second check, blind to Reviewer 1 |
 
 ### Step 5: *(Optional)* Connect a Meeting Tool via MCP (Example: Fathom)
 
@@ -116,11 +116,11 @@ If you want your AI to consult context from your meetings without copying and pa
 
 1. **You ask in plain language**: Tell Muse what you want to change or explore.
 2. **Muse confirms the plan and project rules first**: Muse tells you whether it will only analyze, prepare changes for review, or follow the project's confirmed publication flow, and states which plan quota it will use. When more than 7 days have passed since the last recorded check, and also before starting a new project or repository even within those 7 days, Muse checks the official skill repository for updates and records the check date locally without secrets. Nothing is silent and nothing is downloaded or applied before your explicit "yes" beyond the version or hash check needed to detect and summarize the change: whenever any change is detected (regardless of type), Muse tells you there were changes, presents a summary of what changed, asks whether you want to update the orchestrator skill or not, updates only with your explicit "yes", keeps the local version and records the decision and check date without an explicit "yes", preserves your local settings and project rules, and warns without blocking if the source is unreachable. On first contact with a project or repository (or if its rules are no longer in memory), Muse never assumes a default gate or publish rule and instead conducts a complete interview first (company vs. academic, base branch, production branch, whether merge to production is allowed, PR target, who reviews, who approves publication, and the review gate), with the project's confirmed rules prevailing. During that read-only inspection of the new repository, if the repository includes its own skills, Muse lists them (name, origin, purpose, proposed destination and scope, and any hooks or risks) and waits for your explicit "yes", inspects content and hooks before installing, verifies availability after reload when applicable, and records your decision and scope without secrets so it does not ask again unnecessarily (if the record is lost or recycled, it asks again without guessing).
-3. **The implementer rates complexity and builds it**: Muse writes one complete handover so your quota is not wasted on back-and-forth messages. Before or at the start of execution, the coding model declares a complexity rating from 1 to 5 with a short justification (rounding 3/4 doubts up to 4). Simpler tasks (1 to 3) use a light model such as Helium without the two Neon reviewers; complex tasks (4 or 5) use Hydrogen. If complexity climbs past 3 during execution, the task escalates to the full Neon flow before presenting or publishing.
+3. **Hydrogen rates complexity and builds it**: Muse writes one complete handover so your quota is not wasted on back-and-forth messages. Hydrogen implements the change and, before or at the start of execution, declares a complexity rating from 1 to 5 with a short justification (rounding 3/4 doubts up to 4). If complexity climbs past 3 during execution, Hydrogen flags it so review escalates to the two Neon reviewers before presenting or publishing.
 4. **Muse checks the work itself**: Regardless of the complexity rating, Muse inspects the diff, runs tests and builds (the step that packages the project to check it compiles) itself, and walks through the user experience from start to finish.
-5. **Two Neon reviewers check complex work independently**: For complexity 4 or 5, tasks that climbed past 3 during execution, or whenever a stricter confirmed project gate requires it, Neon 1 reviews first and Neon 2 reviews the same work in a separate session without seeing Neon 1's verdict. If anything High or Medium comes up (or if scope changes), the implementer fixes it and review starts again (following the project's confirmed review gate whenever it differs).
+5. **Helium or two Neon reviewers check the work**: For simpler tasks (1 to 3), one Helium reviewer checks the work in read-only mode (unless a stricter confirmed project gate requires two Neon reviewers). For complexity 4 or 5, tasks that climbed past 3 during execution, or whenever a stricter confirmed project gate requires it, Neon 1 reviews first and Neon 2 reviews the same work in a separate session without seeing Neon 1's verdict. If anything High or Medium comes up (or if scope changes), Hydrogen fixes it and the required review runs again on the corrected final state.
 6. **Clear updates while you wait**: For longer tasks, Muse sends progress updates that always start with what has **not** happened yet (for example: not committed, production untouched).
-7. **Simple approval cards and clear final reports**: Before committing, merging, or deploying, Muse explains every changed file and any quota or cost impact before asking for your approval. If an approval card expires or goes unanswered, Muse stops right there and tells you what is missing, without trying to work around it. The final report always includes the complexity rating, short justification, and whether light or full conduction was used.
+7. **Simple approval cards and clear final reports**: Before committing, merging, or deploying, Muse explains every changed file and any quota or cost impact before asking for your approval. If an approval card expires or goes unanswered, Muse stops right there and tells you what is missing, without trying to work around it. The final report always includes the complexity rating, short justification, and which review path was used (Helium light review, two-Neon full review, or any escalation).
 
 ## Repository Structure
 

@@ -22,7 +22,7 @@ This guide explains how Muse helps the user connect GitHub, Antigravity CLI, opt
 4. **If a Write Fails Due to Permissions**: Do not immediately ask the user to reconnect from scratch or ask for a token in chat. First check whether the Muse GitHub App is installed on the target account and whether the specific repository is included in the app's repository selection, then guide the user to update the repository access if needed.
 ### GitHub CLI (`gh`) with Gemini as a Second GitHub Route
 
-Alongside the Muse GitHub App, Muse's environment may have the GitHub CLI (`gh`) installed as a second, complementary GitHub connection executed via Gemini (`Hydrogen` for authorized writes, `Neon` for read-only inspection).
+Alongside the Muse GitHub App, Muse's environment may have the GitHub CLI (`gh`) installed as a second, complementary GitHub connection executed via Gemini (`Hydrogen` for authorized writes; `Helium` for complexity 1 to 3 read-only inspection, and `Neon` for complexity 4 or 5 or stricter confirmed gates read-only inspection).
 
 1. **Device-Flow Authentication and Pre-Write Account Check**:
    - Installed does not mean authenticated. Before any write command, confirm the active session and required scopes (such as `repo`, `read:org`, and `gist`, without hardcoding a specific username) with `gh auth status`, and confirm the active account with `gh api user --jq .login`.
@@ -39,27 +39,28 @@ Alongside the Muse GitHub App, Muse's environment may have the GitHub CLI (`gh`)
    - **CI / GitHub Actions Runs (`gh run`)**: `list`, `view`, `watch` (monitoring); `rerun`, `cancel` (intervention).
 
 3. **Role Split**:
-   - **Muse (Orchestrator and Verifier)**: Defines the task mandate and closed handover, checks (or requires checking) `gh auth status` and `gh api user --jq .login`, verifies the live GitHub result directly (URL, visibility, comments, PR status, checks, release, or run), and preserves the blind two-Neon reviewer gate.
-   - **Gemini via Antigravity CLI (Executor)**: Runs `gh` strictly within the handover limits. In read-only mode (`Neon`), uses inspection commands such as `gh repo view`, `gh pr view`, `gh pr diff`, `gh pr checks`, `gh issue view`, `gh release view`, and `gh run view`. In execution mode (`Hydrogen`), runs only the write commands explicitly authorized in the handover.
+   - **Muse (Orchestrator and Verifier)**: Defines the task mandate and closed handover, checks (or requires checking) `gh auth status` and `gh api user --jq .login`, verifies the live GitHub result directly (URL, visibility, comments, PR status, checks, release, or run), and preserves the required review gate (`Helium` for complexity 1 to 3, or the blind two-Neon reviewer gate for complexity 4 or 5 or stricter confirmed gates).
+   - **Gemini via Antigravity CLI (Executor)**: Runs `gh` strictly within the handover limits. In read-only mode (`Helium` for complexity 1 to 3, `Neon` for complexity 4 or 5 or stricter gates), uses inspection commands such as `gh repo view`, `gh pr view`, `gh pr diff`, `gh pr checks`, `gh issue view`, `gh release view`, and `gh run view`. In execution mode (`Hydrogen`), runs only the write commands explicitly authorized in the handover.
    - **User (Approver)**: Completes the browser device login on GitHub and gives explicit approval before any public, external, irreversible, or destructive action.
 
 4. **Mandatory Safeguards**:
    - **Explicit approval for public or destructive actions**: Explain the target, action, and visibility in plain language and get explicit approval before running `gh repo create`, `gh repo edit`, `gh repo rename`, `gh repo archive`, `gh repo delete`, `gh pr merge`, `gh pr close`, `gh pr revert`, `gh release create`, `gh release upload`, `gh release edit`, or `gh run cancel`.
    - **Mandate required for comments and reviews**: Run `gh pr comment`, `gh pr review` (`comment`, `approve`, `request-changes`), or `gh issue comment` only when the user explicitly mandates publishing to GitHub. Without a publish mandate, deliver the analysis only in chat.
-   - **No self-approval as independent review**: Never run `gh pr review --approve` on your own PR or delivery to simulate an independent review, and never replace the blind two-Neon reviewer gate with a `gh` approval.
+   - **No self-approval as independent review**: Never run `gh pr review --approve` on your own PR or delivery to simulate an independent review, and never replace the `Helium` review gate (complexity 1 to 3) or the blind two-Neon reviewer gate (complexity 4 or 5 or stricter confirmed gates) with a `gh` approval.
    - **No admin bypass of checks**: Never use branch-protection bypass flags (such as `--admin` on `gh pr merge`) or work around pending or failing required checks.
    - **No secrets in chat and post-action verification**: Keep all credentials out of chat, and have Muse verify and record the resulting URLs, PR or issue numbers, check statuses, and final resource state after execution.
 
 ## 2. Connecting Antigravity CLI (Account and Plan Quota)
 
 1. **Install in Muse's Environment**: Install the Antigravity CLI in Muse's environment following the current official documentation.
-2. **Sign In with Google OAuth**: Guide the user to sign in using their own Google account via OAuth so every Hydrogen and Neon run draws from their plan quota rather than a pay-per-token API. If OAuth login cannot complete in Muse's environment, use the **local execution fallback** in the general rules above so the user can run the self-contained prompt on their own authenticated machine.
+2. **Sign In with Google OAuth**: Guide the user to sign in using their own Google account via OAuth so every Hydrogen, Helium, and Neon run draws from their plan quota rather than a pay-per-token API. If OAuth login cannot complete in Muse's environment, use the **local execution fallback** in the general rules above so the user can run the self-contained prompt on their own authenticated machine.
 3. **Confirm No API Key Override**: Verify that no paid API key environment variable or configuration is active silently. If only API billing is available in the environment, stop, report the pricing impact, and wait for explicit authorization.
 4. **Least-Privilege Permissions**: Configure explicit `allow` and `deny` rules for the workspace. Never pass a flag that skips permission checks.
 5. **Check Status Before Use**: Confirm the CLI is installed and authenticated before starting delegated work.
 6. **Role Invocation**:
-   - **Hydrogen (Implementer)**: Invoke in an edit-enabled mode with one complete, self-contained handover file so it applies scoped changes without unnecessary back-and-forth.
-   - **Neon (Reviewer 1 and Reviewer 2)**: Invoke in a strictly read-only mode in two separate, independent sessions so neither reviewer modifies files and Reviewer 2 never sees Reviewer 1's verdict or findings.
+   - **Hydrogen (Implementer)**: Invoke in an edit-enabled mode with one complete, self-contained handover file so it applies scoped changes without unnecessary back-and-forth (default implementer for all complexity ratings 1 to 5 unless a project explicitly confirmed a different implementer mapping).
+   - **Helium (Light Reviewer for complexity 1 to 3)**: Invoke in a strictly read-only mode for complexity 1 to 3 tasks (unless a stricter confirmed project gate requires two `Neon` reviewers).
+   - **Neon (Reviewer 1 and Reviewer 2 for complexity 4 or 5, escalated tasks, or stricter gates)**: Invoke in a strictly read-only mode in two separate, independent sessions so neither reviewer modifies files and Reviewer 2 never sees Reviewer 1's verdict or findings.
 
 ## 3. Installing Impeccable for Front-End Design
 
@@ -90,9 +91,9 @@ Right after Antigravity CLI is installed and validated (OAuth login, plan quota,
 
 Once the user confirms their setup, record the agreed configuration in Muse's memory or notes so future tasks start consistently:
 - **Orchestrator**: Muse
-- **Implementer**: Antigravity CLI (`Hydrogen`)
-- **Reviewers**: Two independent Antigravity CLI (`Neon`) sessions in read-only mode
-- **Optional alternatives**: Codex CLI or Claude Code (only through the user's own account and plan)
+- **Implementer**: Antigravity CLI (`Hydrogen`) by default across complexity 1 to 5 (unless a project explicitly confirmed a different implementer mapping)
+- **Reviewers**: Antigravity CLI (`Helium`) in read-only mode for complexity 1 to 3; two independent Antigravity CLI (`Neon`) sessions in read-only mode for complexity 4 or 5, escalated tasks, or stricter confirmed project gates
+- **Optional alternatives**: Codex CLI or Claude Code (only through the user's own account and plan, preserving the same roles: standard implementer always codes, lightweight model reviews 1 to 3, stronger reviewers review 4 or 5)
 - **Impeccable design skill**: Record only that Impeccable is installed and its scope (`project` or `global`), with no secrets
 - **Repository-specific skills (first contact)**: When inspecting a new repository in read-only mode, check whether it includes its own skills (for example, targeting Antigravity). Never install, activate, or follow them without explicit user approval; first list each skill's name, path or source, apparent purpose, proposed destination and scope, and any hooks or risks. With explicit approval, inspect content and hooks (scripts, commands, permissions, network access, secrets, and mandate expansion), install only approved skills via the tool's official mechanism or documented path, verify availability after reload when applicable, and record the decision, installed skills, and scope with no secrets (or record a refusal and proceed without them). If that record is lost or recycled, treat the repository as first contact again and re-ask without inferring.
 - **Skill self-update state**: Record the installed version or commit hash of `muse-development-orchestrator`, the date of the last check against `https://github.com/felipe-cale/muse-development-orchestrator`, and any update decision, with no secrets. Check at least once every 7 days (when more than 7 days have passed since the last recorded check) and also before starting a new project or repository, even within those 7 days. If the source is unavailable, warn the user and continue with the local version without blocking work unless asked otherwise. Never download or apply anything before an explicit "yes" from the user, beyond the version, hash, or metadata lookup needed to detect and summarize the change. Whenever any change is detected in the official source (not only behavior or conducting-rule changes), tell the user that changes were found, show the official source and a summary of what changed, and ask whether they want to update the orchestrator skill or not. Update only with an explicit "yes" (never perform silent updates); without an explicit "yes", keep the local version and record the decision and check date. Always preserve local configurations and confirmed project rules during any approved update.
