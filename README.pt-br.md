@@ -7,21 +7,23 @@
 
 Leia em inglês: [README.md](README.md)
 
-Transforme o seu **Muse** em um coordenador de desenvolvimento organizado, que delega a implementação para o **Hydrogen**, confere tudo por conta própria e exige a aprovação de dois revisores **Neon** independentes antes de publicar, usando sempre as suas próprias contas e planos.
+Transforme o seu **Muse** em um coordenador de desenvolvimento organizado, que direciona cada tarefa por uma nota de complexidade de 1 a 5 (usando **Helium** até 3, e **Hydrogen** mais dois revisores **Neon** independentes em complexidade 4 ou 5), confere tudo por conta própria e mantém todas as salvaguardas antes de publicar, usando sempre as suas próprias contas e planos.
 
 ## O Que É
 
 Esta skill ensina o seu Muse a conduzir tarefas de programação com segurança, do pedido inicial até a publicação:
 
 - **Muse** coordena o trabalho, confere os arquivos e testes por conta própria e explica tudo para você em linguagem simples.
-- **Hydrogen** (via Antigravity) escreve as mudanças a partir de um único pedido completo e bem definido.
-- **Dois revisores Neon independentes** (via Antigravity) analisam o resultado em modo somente leitura, sem que o segundo veja o parecer do primeiro, antes de qualquer publicação ou pedido de aprovação final.
+- **Helium** (via Antigravity, ou equivalente leve na ferramenta configurada) cuida de tarefas mais simples com complexidade de 1 a 3, sem chamar os dois revisores Neon, para usar sua quota de forma proporcional.
+- **Hydrogen** (via Antigravity) escreve as mudanças mais complexas (complexidade 4 ou 5, ou quando as regras confirmadas do projeto exigirem) a partir de um único pedido completo e bem definido.
+- **Dois revisores Neon independentes** (via Antigravity) analisam mudanças de complexidade 4 ou 5 (e qualquer mudança em que o projeto tenha confirmado um gate mais rigoroso) em modo somente leitura, sem que o segundo veja o parecer do primeiro, antes de qualquer publicação ou pedido de aprovação final.
 
 Se você preferir, também pode usar **Codex** ou **Claude** como alternativas eventuais para implementar ou revisar, sempre pela sua própria conta e plano.
 
 ## O Que Você Ganha
 
-- **Sem surpresas em produção**: Nada é publicado sem que o Muse confira o resultado por conta própria e sem que passe o gate (critério obrigatório de aprovação) confirmado para o projeto, como a aprovação dos dois revisores Neon com zero problemas Altos ou Médios em aberto quando esse for o gate escolhido, prevalecendo sempre as regras confirmadas do projeto.
+- **Sem surpresas em produção**: Nada é publicado sem que o Muse confira o resultado por conta própria e sem que a tarefa passe pela revisão exigida para a sua complexidade e pelo gate (critério obrigatório de aprovação) confirmado para o projeto, como a aprovação dos dois revisores Neon com zero problemas Altos ou Médios em aberto em complexidade 4 ou 5 ou quando esse for o gate confirmado, prevalecendo sempre as regras confirmadas do projeto.
+- **Consumo proporcional de quota (nota de complexidade de 1 a 5)**: Antes ou no início da execução, o modelo que codifica declara uma nota de complexidade de 1 a 5 com justificativa curta. Tarefas de 1 a 3 rodam com modelo leve (como o Helium no Antigravity, ou equivalente leve na ferramenta configurada), sem os dois revisores Neon, e o Muse continua conferindo diff e testes por conta própria. Tarefas de 4 ou 5 seguem condução completa com Hydrogen e dois revisores Neon independentes. Na dúvida entre 3 e 4, arredonda para cima (condução completa). Se a complexidade subir durante a execução e passar de 3, escala para os dois revisores Neon antes de apresentar ou publicar. Publicação, merge, deploy, migrations, a entrevista de projeto novo e regras confirmadas mais rigorosas continuam valendo, e uma nota baixa nunca reduz um gate mais rigoroso confirmado pelo projeto. O relatório final sempre traz a nota, a justificativa e a condução usada.
 - **Sem susto na fatura**: Tudo roda pela quota da sua própria assinatura (Google/Antigravity, Codex ou Claude). O Muse nunca usa chave de API paga sem pedir sua autorização e confirmar o custo antes.
 - **Controle em linguagem simples**: Antes de você clicar em "sim" em qualquer cartão de aprovação (para salvar, juntar código ou publicar), o Muse explica o motivo de cada arquivo alterado e qualquer impacto de quota ou custo.
 - **Limites claros**: Pedir uma ideia ou análise nunca vira alteração de código sem autorização, e uma permissão para publicar vale apenas para aquela tarefa específica.
@@ -90,9 +92,10 @@ Confirme os papéis com o Muse e peça para ele guardar essas escolhas na **mem�
 | Papel | Padrão | Alternativas Opcionais | O Que Faz |
 | --- | --- | --- | --- |
 | Coordenador | Muse | Nenhum | Entende seu pedido, confere o resultado, conduz as revisões |
-| Implementador | Hydrogen (Antigravity) | Codex, Claude | Faz as alterações no escopo combinado |
-| Revisor 1 | Neon (Antigravity) | Codex, Claude | Confere código e testes em modo somente leitura |
-| Revisor 2 | Neon (Antigravity, sessão separada) | Codex, Claude | Segunda revisão independente, sem ver o parecer do Revisor 1 |
+| Implementador leve (complexidade 1 a 3) | Helium (Antigravity) | Modelo leve no Codex ou Claude | Faz alterações mais simples sem os dois revisores Neon (salvo gate mais rigoroso do projeto) |
+| Implementador padrão (complexidade 4 ou 5) | Hydrogen (Antigravity) | Codex, Claude | Faz alterações mais complexas no escopo combinado |
+| Revisor 1 (complexidade 4 ou 5, ou gate mais rigoroso) | Neon (Antigravity) | Codex, Claude | Confere código e testes em modo somente leitura |
+| Revisor 2 (complexidade 4 ou 5, ou gate mais rigoroso) | Neon (Antigravity, sessão separada) | Codex, Claude | Segunda revisão independente, sem ver o parecer do Revisor 1 |
 
 ### Passo 5: *(Opcional)* Conectar uma Ferramenta de Reuniões via MCP (Exemplo: Fathom)
 
@@ -113,11 +116,11 @@ Se você quiser que a sua IA consulte o contexto das suas reuniões sem precisar
 
 1. **Você pede em linguagem natural**: Diga ao Muse o que deseja criar, ajustar ou analisar.
 2. **O Muse confirma o combinado e as regras do projeto antes**: Ele confirma se é só uma análise, se deve parar na revisão ou se pode seguir o fluxo de publicação confirmado para aquele projeto, e informa qual plano ou quota vai usar. Quando passarem mais de 7 dias desde a última checagem registrada, e também antes de iniciar um projeto ou repositório novo, mesmo dentro desses 7 dias, o Muse consulta o repositório oficial da skill para verificar atualizações e registra a data da checagem localmente sem segredos. Nada é silencioso e nada é baixado ou aplicado antes do seu sim explícito além da consulta de versão ou hash necessária para detectar e resumir a mudança: ao detectar qualquer mudança (de qualquer natureza), o Muse apresenta que houve mudanças, mostra um resumo do que mudou, pergunta se você quer atualizar ou não a skill do orchestrator, só atualiza com o seu sim explícito, mantém a versão local e registra a decisão e a data da checagem sem o sim, preserva suas configurações locais e regras do projeto, e avisa sem bloquear o trabalho caso a fonte esteja indisponível. No primeiro contato com um projeto ou repositório (ou se as regras não estiverem mais na memória), o Muse não presume gate nem regra de publicação padrão e faz antes uma entrevista completa (projeto de empresa ou acadêmico, branch base, branch de produção, se pode fazer merge para produção, destino do PR, quem revisa, quem aprova a publicação e qual é o gate de revisão), prevalecendo sempre as regras confirmadas do projeto. Nessa inspeção somente leitura do repositório novo, se o repositório tiver skills próprias, o Muse lista nome, origem, finalidade, destino e escopo propostos e eventuais hooks ou riscos, aguarda o seu sim explícito, verifica conteúdo e hooks antes de instalar, confirma a disponibilidade após recarregar quando aplicável e registra a decisão e o escopo sem segredos para não repetir a pergunta sem necessidade (se o registro for perdido ou reciclado, pergunta novamente sem inferir).
-3. **O Hydrogen implementa**: O Muse prepara um único pedido completo para o Hydrogen, evitando idas e vindas que gastam quota à toa.
-4. **O Muse verifica por conta própria**: Antes de chamar os revisores, o Muse olha o que mudou, roda os testes e o build (etapa que empacota e confere se o projeto compila) e testa o caminho inteiro como uma pessoa leiga usaria.
-5. **Os dois Neon revisam de forma independente**: Quando esse for o gate de revisão confirmado para o projeto, o Neon 1 revisa primeiro e o Neon 2 revisa o mesmo trabalho em outra sessão, sem saber o que o Neon 1 disse. Se houver qualquer achado Alto ou Médio (ou se o escopo mudar), o Hydrogen corrige e a revisão recomeça (seguindo sempre o gate confirmado para o projeto quando for diferente).
+3. **O implementador dá a nota e executa**: O Muse prepara um único pedido completo, evitando idas e vindas que gastam quota à toa. Antes ou no início da execução, o modelo que codifica declara uma nota de complexidade de 1 a 5 com justificativa curta (arredondando dúvida entre 3 e 4 para 4). Tarefas de 1 a 3 usam modelo leve como o Helium, sem os dois revisores Neon; tarefas de 4 ou 5 usam o Hydrogen. Se a complexidade subir e passar de 3 durante a execução, o fluxo escala para os dois revisores Neon antes de apresentar ou publicar.
+4. **O Muse verifica por conta própria**: Em qualquer nota de complexidade, o Muse olha o que mudou, roda os testes e o build (etapa que empacota e confere se o projeto compila) e testa o caminho inteiro como uma pessoa leiga usaria.
+5. **Os dois Neon revisam de forma independente nas tarefas complexas**: Em complexidade 4 ou 5, quando a complexidade passar de 3 durante a execução, ou quando um gate mais rigoroso confirmado pelo projeto exigir, o Neon 1 revisa primeiro e o Neon 2 revisa o mesmo trabalho em outra sessão, sem saber o que o Neon 1 disse. Se houver qualquer achado Alto ou Médio (ou se o escopo mudar), o implementador corrige e a revisão recomeça (seguindo sempre o gate confirmado para o projeto quando for diferente).
 6. **Relatórios claros durante trabalhos longos**: Se a tarefa demorar, o Muse manda atualizações de progresso que sempre começam dizendo o que **ainda não aconteceu** (por exemplo: nada foi commitado e a produção segue intacta).
-7. **Cartões de aprovação explicados**: Antes de qualquer ação importante (commit, merge ou deploy (publicação no ar)), o Muse explica cada arquivo alterado e o impacto de custo ou quota antes de pedir o seu sim. Se um cartão expirar ou ficar sem resposta, o Muse para na hora e informa exatamente o que falta, sem tentar contornar o bloqueio.
+7. **Cartões de aprovação explicados e relatório final completo**: Antes de qualquer ação importante (commit, merge ou deploy (publicação no ar)), o Muse explica cada arquivo alterado e o impacto de custo ou quota antes de pedir o seu sim. Se um cartão expirar ou ficar sem resposta, o Muse para na hora e informa exatamente o que falta, sem tentar contornar o bloqueio. O relatório final sempre traz a nota de complexidade, a justificativa curta e se a condução foi leve ou completa.
 
 ## Estrutura do Repositório
 
